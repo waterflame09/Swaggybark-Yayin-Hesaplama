@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Swaggybark Yayın Tahmini</title>
+<style>
+    body { 
+        font-family: Arial, sans-serif; 
+        background-image: url('arka-plan.jpg'); /* Arka plan resmini index.html ile aynı klasöre koy */
+        background-size: cover; 
+        background-position: center; 
+        background-attachment: fixed;
+        text-align: center; 
+        padding: 50px; 
+        color: white; 
+    }
+    h1 { color: white; text-shadow: 2px 2px 5px black; }
+    label { display: block; margin: 10px 0; font-size: 18px; color: white; }
+    select, button {
+        padding: 10px; 
+        font-size: 16px; 
+        margin-top: 5px; 
+        background-color: rgba(0,0,0,0.5); 
+        border: none; 
+        border-radius: 8px; 
+        color: white; 
+    }
+    button { cursor: pointer; }
+    button:hover { background-color: rgba(255,255,255,0.2); }
+    #result { margin-top: 30px; font-size: 24px; font-weight: bold; color: #ffd700; text-shadow: 2px 2px 5px black; }
+</style>
+</head>
+<body>
+
+<h1>Swaggybark Yayın Açma Tahmini</h1>
+
+<label>
+  Swaggybark, 21:30'dan sonra ağır antrenman story attı mı?
+  <select id="story">
+    <option value="hayir">Hayır</option>
+    <option value="evet">Evet</option>
+  </select>
+</label>
+
+<label>
+  YasirAbi 23:00 sonrası yayın açtı mı?
+  <select id="yasirabi">
+    <option value="hayir">Hayır</option>
+    <option value="evet">Evet</option>
+  </select>
+</label>
+
+<label>
+  Jahrein 23:00 sonrası yayın açtı mı?
+  <select id="jahrein" onchange="toggleJahreinEndTime()">
+    <option value="hayir">Hayır</option>
+    <option value="evet">Evet</option>
+  </select>
+</label>
+
+<div id="jahreinEndDiv" style="display:none;">
+<label>
+  Jahrein gece 12’den önce yayını bitirir mi?
+  <select id="jahreinEnd">
+    <option value="evet">Evet</option>
+    <option value="hayir">Hayır</option>
+  </select>
+</label>
+</div>
+
+<label>
+  OrendaOnsra 23:00 sonrası yayın açtı mı?
+  <select id="orenda">
+    <option value="hayir">Hayır</option>
+    <option value="evet">Evet</option>
+  </select>
+</label>
+
+<label>
+  melquiem 23:00 sonrası yayın açtı mı?
+  <select id="melquiem">
+    <option value="hayir">Hayır</option>
+    <option value="evet">Evet</option>
+  </select>
+</label>
+
+<button onclick="calculate()">Tahmini Yayın Olasılığını Hesapla</button>
+
+<h2 id="result"></h2>
+
+<script>
+function toggleJahreinEndTime() {
+    const jahrein = document.getElementById("jahrein").value;
+    const jahreinEndDiv = document.getElementById("jahreinEndDiv");
+    jahreinEndDiv.style.display = (jahrein === "evet") ? "block" : "none";
+}
+
+function calculate() {
+    let probability = 70; 
+
+    const story = document.getElementById("story").value;
+    const yasirabi = document.getElementById("yasirabi").value;
+    const jahrein = document.getElementById("jahrein").value;
+    const jahreinEnd = document.getElementById("jahreinEnd") ? document.getElementById("jahreinEnd").value : "evet";
+    const orenda = document.getElementById("orenda").value;
+    const melquiem = document.getElementById("melquiem").value;
+
+    if (yasirabi === "evet" || orenda === "evet" || melquiem === "evet") {
+        probability = 0;
+    } else if (jahrein === "evet") {
+        if (jahreinEnd === "hayir") {
+            probability = 0;
+        } else {
+            probability = 70;
+        }
+    } else {
+        if (story === "evet") {
+            probability -= 30; 
+        }
+    }
+
+    if (probability < 0) probability = 0;
+
+    document.getElementById("result").innerText = 
+        "Bugün Swaggybark'ın yayın açma olasılığı: " + probability + "%";
+}
+</script>
+
+</body>
+</html>
